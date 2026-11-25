@@ -1,25 +1,15 @@
 ---
-import { getI18n } from "@i18n/microcopy";
-
 type Props = {
   header?: string;
   items: { id: string; label: string }[];
 };
 
 const { header, items } = Astro.props;
-const { lang } = Astro.locals;
-const t = getI18n(lang);
 ---
 
 <nav class="article-toc" aria-label={header}>
   {header && <p class="article-toc__title">{header}</p>}
-  <div
-    class="article-toc__progress"
-    role="progressbar"
-    aria-label={t["toc.progress"]}
-    aria-valuemin="0"
-    aria-valuemax="100"
-  >
+  <div class="article-toc__progress" aria-hidden="true">
     <span class="article-toc__progress-fill"></span>
   </div>
   <ul class="article-toc__list">
@@ -104,7 +94,6 @@ const t = getI18n(lang);
       toc.querySelectorAll<HTMLAnchorElement>("[data-toc-link]"),
     );
     const fill = toc.querySelector<HTMLElement>(".article-toc__progress-fill");
-    const progress = toc.querySelector<HTMLElement>(".article-toc__progress");
     const sections = links
       .map((link) => document.getElementById(link.dataset.tocLink ?? ""))
       .filter((el): el is HTMLElement => !!el);
@@ -137,9 +126,6 @@ const t = getI18n(lang);
       const done = window.scrollY + offset - start;
       const pct = Math.min(100, Math.max(0, (done / total) * 100));
       fill.style.width = `${pct}%`;
-      if (progress) {
-        progress.setAttribute("aria-valuenow", String(Math.round(pct)));
-      }
     };
 
     update();

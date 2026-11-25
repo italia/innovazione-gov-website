@@ -6882,6 +6882,7 @@ type MenuItemRecord implements RecordInterface {
   _status: ItemStatus!
   _unpublishingScheduledAt: DateTime
   _updatedAt: DateTime!
+  anchor: String
   id: ItemId!
   pointsTo: MenuItemModelPointsToField!
   title: String!

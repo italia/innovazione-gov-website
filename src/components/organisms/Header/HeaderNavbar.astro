@@ -16,13 +16,6 @@ const lang = Astro.locals.lang || "it";
 const t = getI18n(lang);
 ---
 
-<!--
-  Il <nav> esterno resta un elemento `nav` perché gli stili di bootstrap-italia
-  agganciano `.navbar-collapsable` e `.menu-wrapper` al selettore di elemento
-  (scss/components/_headernavbar.scss), ma role="presentation" gli toglie il
-  landmark: così i due menu sono due landmark di navigazione distinti e lo
-  screen reader non li legge come un gruppo unico (WCAG 1.3.1).
--->
 <nav class="navbar navbar-expand-lg has-megamenu" role="presentation">
   <button
     class="custom-navbar-toggler"
@@ -44,6 +37,7 @@ const t = getI18n(lang);
     </div>
     <div class="menu-wrapper justify-content-lg-between">
       <nav aria-label={t["header.mainNav"]}>
+        <h2 class="visually-hidden">{t["header.menuHeading"]}</h2>
         <ul class="navbar-nav">
           {menuItems.left.map((menuItem) => <MenuItem {...menuItem} />)}
         </ul>
@@ -51,6 +45,7 @@ const t = getI18n(lang);
       {
         menuItems.right && menuItems.right.length > 0 && (
           <nav aria-label={t["header.secondaryNav"]}>
+            <h2 class="visually-hidden">{t["header.secondaryMenuHeading"]}</h2>
             <ul class="navbar-nav">
               {menuItems.right.map((menuItem) => (
                 <MenuItem {...menuItem} />
@@ -62,6 +57,31 @@ const t = getI18n(lang);
     </div>
   </div>
 </nav>
+
+<script>
+  const SOGLIA_SCROLL = 8;
+
+  const chiudiMegamenuAperti = () => {
+    document
+      .querySelectorAll<HTMLElement>(
+        '.navbar .dropdown-toggle[aria-expanded="true"]',
+      )
+      .forEach((toggle) => toggle.click());
+  };
+
+  let ultimoScroll = window.scrollY;
+
+  window.addEventListener(
+    "scroll",
+    () => {
+      const scorso = Math.abs(window.scrollY - ultimoScroll);
+      ultimoScroll = window.scrollY;
+      if (scorso < SOGLIA_SCROLL) return;
+      chiudiMegamenuAperti();
+    },
+    { passive: true },
+  );
+</script>
 
 <style>
   .navbar-collapsable:global(.expanded) .overlay {

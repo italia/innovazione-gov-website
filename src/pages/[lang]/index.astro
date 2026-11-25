@@ -5,6 +5,7 @@ import type { HomepageModelContentFragmentType } from "@graphql/fragment/homepag
 import type { SeoFieldFragmentType } from "@graphql/fragment/seoFragments";
 import type { SiteLocale } from "@graphql/types";
 import Layout from "@layouts/Layout.astro";
+import { getI18n } from "@i18n/microcopy";
 import { getLocaleValue } from "@utils/getLocaleValue";
 import { getCollection, getEntry } from "astro:content";
 
@@ -65,8 +66,11 @@ const { lang } = Astro.params;
 
 Astro.locals.lang = lang;
 Astro.locals.recordId = id;
+
+const t = getI18n(lang);
 ---
 
 <Layout pageSeo={seoMeta} datePublished={publishedAt}>
+  <h1 class="visually-hidden">{t["home.heading"]}</h1>
   <PageAdapter content={content} />
 </Layout>

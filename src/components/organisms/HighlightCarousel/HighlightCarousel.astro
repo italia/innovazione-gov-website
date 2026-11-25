@@ -334,7 +334,7 @@ const etichette = {
     line-height: 24px;
   }
 
-  .highlight-carousel__date {
+  .highlight-carousel__splide :global(.highlight-carousel__date) {
     margin: 0;
     color: var(--highlight-carousel-text);
     font-family: "Titillium Web", Geneva, Tahoma, sans-serif;
@@ -347,6 +347,52 @@ const etichette = {
     flex-wrap: wrap;
     gap: 0.5rem;
     margin-bottom: 1.5rem;
+  }
+
+  .highlight-carousel__splide--inverso .highlight-carousel__chips .chip {
+    border: 1px solid var(--color-white, #fff);
+    background: transparent;
+    transition:
+      background-color 0.2s ease-in-out,
+      color 0.2s ease-in-out;
+  }
+
+  .highlight-carousel__splide--inverso
+    .highlight-carousel__chips
+    .chip
+    :global(.chip-label) {
+    color: var(--color-white, #fff);
+  }
+
+  .highlight-carousel__splide--inverso
+    .highlight-carousel__chips
+    a.chip:hover
+    :global(.chip-label),
+  .highlight-carousel__splide--inverso
+    .highlight-carousel__chips
+    a.chip:focus-visible
+    :global(.chip-label) {
+    color: var(--color-text-primary, #06c);
+  }
+
+  .highlight-carousel__splide--inverso .highlight-carousel__chips a.chip:hover,
+  .highlight-carousel__splide--inverso
+    .highlight-carousel__chips
+    a.chip:focus-visible {
+    background: var(--color-white, #fff);
+  }
+
+  .highlight-carousel__splide--inverso
+    .highlight-carousel__chips
+    a.chip:focus-visible {
+    outline: 3px solid var(--highlight-carousel-focus);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .highlight-carousel__splide--inverso .highlight-carousel__chips .chip {
+      transition: none;
+    }
   }
 
   .highlight-carousel__cta {

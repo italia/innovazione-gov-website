@@ -28,8 +28,18 @@ for await (const r of to.items.listPagedIterator({
   tags.push(r);
 
 const presi = new Set(tags.map((t) => (t.slug ?? "").trim()).filter(Boolean));
+const nomiConSlug = new Set(
+  tags
+    .filter((t) => (t.slug ?? "").trim())
+    .map((t) =>
+      String(t.name ?? "")
+        .trim()
+        .toLowerCase(),
+    ),
+);
 let slugAggiunti = 0,
   nomiPuliti = 0;
+const doppioni = [];
 
 for (const t of tags) {
   const nome = String(t.name ?? "");
@@ -42,7 +52,9 @@ for (const t of tags) {
     nomiPuliti += 1;
   }
 
-  if (!slugAttuale) {
+  if (!slugAttuale && nomiConSlug.has(nomePulito.toLowerCase())) {
+    doppioni.push(`${nomePulito} (${t.id})`);
+  } else if (!slugAttuale) {
     const base = slugify(nomePulito) || `argomento-${t.id.toLowerCase()}`;
     let candidato = base;
     for (let n = 2; presi.has(candidato); n += 1) candidato = `${base}-${n}`;
@@ -58,6 +70,12 @@ for (const t of tags) {
   if (!COMMIT) continue;
   await to.items.update(t.id, modifiche);
   if (t.meta.status === "published") await to.items.publish(t.id);
+}
+
+if (doppioni.length) {
+  console.log(
+    `\ntag omonimi di uno che ha già lo slug, lasciati fermi: ${doppioni.join(", ")}`,
+  );
 }
 
 console.log(

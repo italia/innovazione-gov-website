@@ -16,13 +16,13 @@ function menuItemAdapter(
   locale: SiteLocale,
 ): MenuItemProps {
   const pageId = item.pointsTo?.id;
-  const finalHref = linkResolver(pageId, locale);
+  const pagePath = linkResolver(pageId, locale);
+  const anchor = "anchor" in item ? item.anchor?.trim() : undefined;
+  const finalHref = anchor ? `${pagePath}#${anchor}` : pagePath;
 
   const normalizedCurrent = currentPath.replace(/\/$/, "") || "/";
-  const normalizedMenu = finalHref.replace(/\/$/, "") || "/";
+  const normalizedMenu = pagePath.replace(/\/$/, "") || "/";
 
-  // La home ("/" o la root di lingua, es. "/it") è attiva solo con match
-  // esatto, altrimenti resterebbe attiva su ogni pagina del sito.
   const isRoot = normalizedMenu === "/" || normalizedMenu === `/${locale}`;
 
   const isActive = isRoot
@@ -74,7 +74,6 @@ function metaMenuItemAdapter(
 type SecondaryItem =
   MegaMenuItemFragmentType | MenuItemFragmentType | ExternalLinkFragmentType;
 
-// I record interni (Menu/MegaMenu) hanno `pointsTo`; gli ExternalLinkRecord no.
 function isExternalLink(item: SecondaryItem): item is ExternalLinkFragmentType {
   return !("pointsTo" in item);
 }

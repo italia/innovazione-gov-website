@@ -575,6 +575,7 @@ export const MenuItemFragment = graphql(`
   fragment MenuItemFragment on MenuItemRecord @_unmask {
     id
     title
+    anchor
     pointsTo {
       ... on IndexPageRecord {
         id
