@@ -57,12 +57,11 @@ export const SearchResultList = ({
         </div>
 
         {hasResults && (
-          <div
-            role="list"
-            aria-label={`${labelForAllResult} ${value}`}
-            className="it-list-wrapper"
-          >
-            <ul className="it-list">
+          <div className="it-list-wrapper">
+            <ul
+              className="it-list"
+              aria-label={`${labelForAllResult} ${value}`}
+            >
               {results.map((result) => (
                 <li key={result.id}>
                   <SearchResultItem

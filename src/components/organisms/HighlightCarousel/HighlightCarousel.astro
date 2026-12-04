@@ -63,145 +63,156 @@ const etichette = {
 >
   <div
     class:list={[
-      "splide",
-      "highlight-carousel__splide",
-      suSfondoScuro && "highlight-carousel__splide--inverso",
+      "highlight-carousel__inner",
+      suSfondoScuro && "highlight-carousel__inner--inverso",
     ]}
-    data-etichette={JSON.stringify(etichette)}
-    aria-label={eyebrow ?? undefined}
   >
-    <div class="splide__track">
-      <div class="splide__list">
-        {
-          items.map((slide, indice) => (
-            <div class="splide__slide">
-              <div class="highlight-carousel__slide row align-items-center">
-                <div
-                  class:list={["col-12", slide.image ? "col-lg-6" : "col-lg-8"]}
-                >
-                  {eyebrow && (
-                    <p
-                      class="highlight-carousel__eyebrow"
-                      id={indice === 0 ? etichettaSezione : undefined}
-                    >
-                      {eyebrow}
-                    </p>
-                  )}
-                  {(slide.badge || slide.dateTime) && (
-                    <div class="highlight-carousel__meta">
-                      {slide.badge && (
-                        <span class="highlight-carousel__badge">
-                          <span class="visually-hidden">{t["card.type"]}</span>
-                          {slide.badge}
-                        </span>
-                      )}
-                      {slide.dateTime && (
-                        <DateTime
-                          className="highlight-carousel__date"
-                          value={slide.dateTime}
-                        />
-                      )}
-                    </div>
-                  )}
-                  <h2 class="highlight-carousel__title">{slide.title}</h2>
-                  {slide.paragraph && (
-                    <div
-                      class="highlight-carousel__text"
-                      set:html={slide.paragraph}
-                    />
-                  )}
-                  {slide.topics && slide.topics.length > 0 && (
-                    <div class="highlight-carousel__chips">
-                      <span class="visually-hidden">{t["card.topic"]}</span>
-                      {slide.topics.map((argomento) =>
-                        slide.topicLinks?.[argomento] ? (
-                          <a
-                            class="chip chip-simple chip-link"
-                            href={slide.topicLinks[argomento]}
-                          >
-                            <span class="chip-label">{argomento}</span>
-                          </a>
-                        ) : (
-                          <div class="chip chip-simple">
-                            <span class="chip-label">{argomento}</span>
-                          </div>
-                        ),
-                      )}
-                    </div>
-                  )}
-                  <div class="highlight-carousel__cta">
-                    <ButtonLink
-                      size="small"
-                      label={t["highlight.readMore"]}
-                      linkTo={slide.linkTo}
-                      variant={variantePulsante}
-                    />
-                  </div>
-                </div>
-                {slide.image && (
-                  <div class="col-12 col-lg-6">
-                    <div class="highlight-carousel__media">
-                      <Image {...slide.image} />
-                    </div>
-                  </div>
-                )}
-              </div>
-            </div>
-          ))
-        }
-      </div>
-    </div>
-
     {
-      items.length > 1 && (
-        <div class="highlight-carousel__comandi">
-          <div class="splide__arrows highlight-carousel__frecce">
-            <button
-              type="button"
-              class="splide__arrow splide__arrow--prev highlight-carousel__arrow"
-            >
-              <svg
-                width="8"
-                height="14"
-                viewBox="0 0 8 14"
-                fill="none"
-                aria-hidden="true"
-              >
-                <path
-                  d="M7 1L1 7L7 13"
-                  stroke="currentColor"
-                  stroke-width="1.5"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                />
-              </svg>
-            </button>
-            <button
-              type="button"
-              class="splide__arrow splide__arrow--next highlight-carousel__arrow"
-            >
-              <svg
-                width="8"
-                height="14"
-                viewBox="0 0 8 14"
-                fill="none"
-                aria-hidden="true"
-              >
-                <path
-                  d="M1 1L7 7L1 13"
-                  stroke="currentColor"
-                  stroke-width="1.5"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                />
-              </svg>
-            </button>
-          </div>
-
-          <ul class="splide__pagination highlight-carousel__dots" />
-        </div>
+      eyebrow && (
+        <h2 class="highlight-carousel__eyebrow" id={etichettaSezione}>
+          {eyebrow}
+        </h2>
       )
     }
+    <div
+      class:list={[
+        "splide",
+        "highlight-carousel__splide",
+        suSfondoScuro && "highlight-carousel__splide--inverso",
+      ]}
+      data-etichette={JSON.stringify(etichette)}
+      aria-label={etichette.carousel}
+    >
+      <div class="splide__track">
+        <div class="splide__list">
+          {
+            items.map((slide, indice) => (
+              <div class="splide__slide">
+                <div class="highlight-carousel__slide row align-items-center">
+                  <div
+                    class:list={[
+                      "col-12",
+                      slide.image ? "col-lg-6" : "col-lg-8",
+                    ]}
+                  >
+                    {(slide.badge || slide.dateTime) && (
+                      <div class="highlight-carousel__meta">
+                        {slide.badge && (
+                          <span class="highlight-carousel__badge">
+                            <span class="visually-hidden">
+                              {t["card.type"]}
+                            </span>
+                            {slide.badge}
+                          </span>
+                        )}
+                        {slide.dateTime && (
+                          <DateTime
+                            className="highlight-carousel__date"
+                            value={slide.dateTime}
+                          />
+                        )}
+                      </div>
+                    )}
+                    <h3 class="highlight-carousel__title">{slide.title}</h3>
+                    {slide.paragraph && (
+                      <div
+                        class="highlight-carousel__text"
+                        set:html={slide.paragraph}
+                      />
+                    )}
+                    {slide.topics && slide.topics.length > 0 && (
+                      <div class="highlight-carousel__chips">
+                        <span class="visually-hidden">{t["card.topic"]}</span>
+                        {slide.topics.map((argomento) =>
+                          slide.topicLinks?.[argomento] ? (
+                            <a
+                              class="chip chip-simple chip-link"
+                              href={slide.topicLinks[argomento]}
+                            >
+                              <span class="chip-label">{argomento}</span>
+                            </a>
+                          ) : (
+                            <div class="chip chip-simple">
+                              <span class="chip-label">{argomento}</span>
+                            </div>
+                          ),
+                        )}
+                      </div>
+                    )}
+                    <div class="highlight-carousel__cta">
+                      <ButtonLink
+                        size="small"
+                        label={t["highlight.readMore"]}
+                        linkTo={slide.linkTo}
+                        variant={variantePulsante}
+                      />
+                    </div>
+                  </div>
+                  {slide.image && (
+                    <div class="col-12 col-lg-6">
+                      <div class="highlight-carousel__media">
+                        <Image {...slide.image} />
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+
+      {
+        items.length > 1 && (
+          <div class="highlight-carousel__comandi">
+            <div class="splide__arrows highlight-carousel__frecce">
+              <button
+                type="button"
+                class="splide__arrow splide__arrow--prev highlight-carousel__arrow"
+              >
+                <svg
+                  width="8"
+                  height="14"
+                  viewBox="0 0 8 14"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M7 1L1 7L7 13"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </button>
+              <button
+                type="button"
+                class="splide__arrow splide__arrow--next highlight-carousel__arrow"
+              >
+                <svg
+                  width="8"
+                  height="14"
+                  viewBox="0 0 8 14"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M1 1L7 7L1 13"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </button>
+            </div>
+
+            <ul class="splide__pagination highlight-carousel__dots" />
+          </div>
+        )
+      }
+    </div>
   </div>
 </SectionContainer>
 
@@ -267,14 +278,14 @@ const etichette = {
 </script>
 
 <style>
-  .highlight-carousel__splide {
+  .highlight-carousel__inner {
     --highlight-carousel-dot: #d9dadb;
     --highlight-carousel-dot-active: var(--color-text-primary, #06c);
     --highlight-carousel-text: var(--color-text-base, #1a1a1a);
     --highlight-carousel-focus: var(--color-text-primary, #06c);
   }
 
-  .highlight-carousel__splide--inverso {
+  .highlight-carousel__inner--inverso {
     --highlight-carousel-dot: hsla(0, 0%, 100%, 0.55);
     --highlight-carousel-dot-active: var(--color-white, #fff);
     --highlight-carousel-text: var(--color-white, #fff);

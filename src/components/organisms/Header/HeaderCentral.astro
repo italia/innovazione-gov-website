@@ -33,7 +33,7 @@ const classVariantNav = variant === "light" ? "theme-light-desk" : "";
         <div class="col-12">
           <div class="it-header-center-content-wrapper">
             <div class="it-brand-wrapper">
-              <a href={linkBackHome}>
+              <a href={linkBackHome} aria-label={brandTitle}>
                 {
                   logo?.url && (
                     <img
@@ -195,5 +195,46 @@ const classVariantNav = variant === "light" ? "theme-light-desk" : "";
       clip-path: none;
       font-size: 16px;
     }
+  }
+
+  .it-search-wrapper.cloned-element .it-search-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .it-search-wrapper.cloned-element .it-search-link__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .it-search-wrapper.cloned-element .it-search-link__icon {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    width: 35px;
+    height: 35px;
+    margin-left: 0;
+    border-radius: 50%;
+    background: #fff;
+    color: var(--color-text-primary, #06c);
+  }
+
+  .it-search-wrapper.cloned-element .it-search-link__icon :global(svg) {
+    width: 20px;
+    height: 20px;
+    fill: currentColor;
+  }
+
+  .it-search-wrapper.cloned-element .it-search-link:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 2px;
   }
 </style>

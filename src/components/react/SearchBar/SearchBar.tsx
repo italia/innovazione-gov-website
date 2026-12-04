@@ -41,7 +41,10 @@ export function SearchBar({
         <div className="button-wrapper mt-4 mt-sm-0">
           <button type="submit" className="btn btn-primary btn-icon">
             <span>{labelButton}</span>
-            <svg role="img" className="icon ms-1 icon-white icon-search">
+            <svg
+              aria-hidden="true"
+              className="icon ms-1 icon-white icon-search"
+            >
               <use href="/bsi-svg/sprites.svg#it-search"></use>
             </svg>
           </button>

@@ -31,7 +31,7 @@ const t = getI18n(lang);
     {
       topics.length > 0 && (
         <section class="footer-argomenti px-0">
-          <h4 class="footer-heading-title">{t["footer.topics"]}</h4>
+          <h2 class="footer-heading-title">{t["footer.topics"]}</h2>
           <div class="footer-chip-row">
             <ul class="footer-chip-list">
               {topics.map((argomento) => (
@@ -56,7 +56,7 @@ const t = getI18n(lang);
         {
           social && social.items.length > 0 && (
             <div class="col-12 col-lg-6 pb-4">
-              <h4 class="footer-heading-title">{social.title}</h4>
+              <h2 class="footer-heading-title">{social.title}</h2>
               <ul class="footer-social">
                 {social.items.map((item) => (
                   <li>
@@ -71,7 +71,7 @@ const t = getI18n(lang);
           columns.map((column) => (
             <div class="col-12 col-lg-6 pb-4">
               {column.title && (
-                <h4 class="footer-heading-title">{column.title}</h4>
+                <h2 class="footer-heading-title">{column.title}</h2>
               )}
               <div class="link-list-wrapper">
                 <ul class="footer-list">
@@ -97,7 +97,7 @@ const t = getI18n(lang);
         {
           contacts && (
             <div class="col-12 col-lg-6 pb-4">
-              <h4 class="footer-heading-title">{contacts.title}</h4>
+              <h2 class="footer-heading-title">{contacts.title}</h2>
               <p
                 class="fw-semibold mb-0 footer-address"
                 set:html={contacts.address}
@@ -109,9 +109,9 @@ const t = getI18n(lang);
           mailingListForm && (
             <div class="col-12 col-lg-6 footer-newsletter">
               <div class="footer-newsletter__intro">
-                <h4 class="footer-heading-title footer-heading-title--newsletter mb-0">
+                <h2 class="footer-heading-title footer-heading-title--newsletter mb-0">
                   {mailingListForm.title}
-                </h4>
+                </h2>
                 <a
                   class="footer-newsletter__privacy"
                   href={mailingListForm.privacyPolicy.linkTo}
