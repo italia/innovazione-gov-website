@@ -164,6 +164,7 @@ export const getMapPages = (
   lang: SiteLocale,
 ) => {
   const contentData = getLocaleValue(page.allContentLocales, lang, []);
+  const seo = getLocaleValue(page.allSeoLocales, lang, null);
 
   const content = flattenBlocks(contentData);
   return {
@@ -172,7 +173,7 @@ export const getMapPages = (
     category: getSectionLabel(page.id, lang, page.contentType),
     internalLink: linkResolver(page.id, lang),
     title: getLocaleValue(page.allTitleLocales, lang, ""),
-    description: "",
+    description: (seo?.description ?? "").trim(),
     content: content,
   };
 };

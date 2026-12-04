@@ -13,10 +13,6 @@ const PASSWORD = import.meta.env.OPENSEARCH_PASSWORD;
 const INDEX_NAME_PREFIX = import.meta.env.OPENSEARCH_INDEX_NAME;
 const isProduction = import.meta.env.NODE_ENV === "production";
 
-// A missing or malformed OpenSearch configuration must not throw at module
-// level: every prerender=false route ships in the same serverless function,
-// so a startup error here would also take down /api/preview-links and the
-// draft-mode flow. The Client constructor throws on invalid node URLs.
 function createClient(): Client | null {
   if (!HOST || !USERNAME || !PASSWORD || !INDEX_NAME_PREFIX) {
     return null;
@@ -43,10 +39,14 @@ function createClient(): Client | null {
 
 const client = createClient();
 
+const RISULTATI_MASSIMI = 25;
+
+const PESI_PER_TIPO = [
+  { filter: { match: { type: "page" } }, weight: 3 },
+  { filter: { match: { type: "insight" } }, weight: 2 },
+];
+
 export const GET: APIRoute = async ({ url }) => {
-  // Landing mode: the search page is not published, keep the endpoint mute
-  // even if the OpenSearch index still holds previously indexed content.
-  // Same response when OpenSearch is not configured for this deployment
   if (!showAllPages() || !client) {
     return new Response(JSON.stringify([]), { status: 200 });
   }
@@ -59,11 +59,29 @@ export const GET: APIRoute = async ({ url }) => {
     return new Response(JSON.stringify([]), { status: 200 });
   }
   const searchBody: Search_RequestBody = {
+    size: RISULTATI_MASSIMI,
     query: {
-      multi_match: {
-        query: query,
-        fields: ["title^3", "description^2", "content"],
-        type: "best_fields",
+      function_score: {
+        query: {
+          bool: {
+            must: [
+              {
+                multi_match: {
+                  query: query,
+                  fields: ["title^6", "description^2", "content"],
+                  type: "best_fields",
+                },
+              },
+            ],
+            should: [
+              { match_phrase: { title: { query: query, boost: 8 } } },
+              { match_phrase: { description: { query: query, boost: 3 } } },
+            ],
+          },
+        },
+        functions: PESI_PER_TIPO,
+        score_mode: "max",
+        boost_mode: "multiply",
       },
     },
     highlight: {
@@ -86,16 +104,17 @@ export const GET: APIRoute = async ({ url }) => {
 
     const results: SearchResult[] = response.body.hits.hits.map((hit: any) => {
       const highlightSnippet = hit.highlight?.content?.[0];
+      const abstract = (hit._source.description ?? "").trim();
       return {
         id: hit._id,
         title: hit._source.title,
-        description: highlightSnippet || hit._source.description,
+        description: abstract || highlightSnippet || "",
         internalLink: hit._source.internalLink,
         externalLink: hit._source.externalLink,
         downloadLink: hit._source.downloadLink,
         type: hit._source.type,
         category: hit._source.category,
-        isHighlighted: !!highlightSnippet,
+        isHighlighted: !abstract && !!highlightSnippet,
       };
     });
 

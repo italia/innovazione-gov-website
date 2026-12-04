@@ -199,6 +199,12 @@ export const PageIndexingFragment = graphql(
       contentType
       ...AllPagesSlugFragment
       ...PageLocalesFragment
+      allSeoLocales: _allSeoLocales {
+        locale
+        value {
+          description
+        }
+      }
       allContentLocales: _allContentLocales {
         locale
         value {
