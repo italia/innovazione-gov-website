@@ -173,9 +173,9 @@ export async function getLastItems(
         title: r.title ?? "",
         description: r.paragraph || r.description || "",
         image: showsImageInCard(articleType)
-          ? ((isProject ? (r.logo ?? r.image) : r.image) ?? undefined)
+          ? ((isProject ? (r.image ?? r.logo) : r.image) ?? undefined)
           : undefined,
-        imageFit: isProject && r.logo ? ("contain" as const) : undefined,
+        imageFit: isProject ? ("contain" as const) : undefined,
         dateTime: senzaMetadati
           ? undefined
           : (r.dateShown ?? r.firstPublishedAt ?? undefined),

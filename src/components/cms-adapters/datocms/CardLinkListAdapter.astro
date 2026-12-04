@@ -104,6 +104,7 @@ if (mostraPosizioniAperte) {
         title: item.title ?? "",
         description: item.paragraph || "",
         image: item.image ?? undefined,
+        imageFit: item.image ? ("contain" as const) : undefined,
         linkTo: url || linkTo || "#",
         action: url ? new URL(url).host : undefined,
         isExternal: !!url,

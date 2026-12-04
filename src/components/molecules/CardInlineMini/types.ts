@@ -6,6 +6,7 @@ export type CardInlineMiniProps = {
   title: string;
   description?: string;
   image?: ImageProps;
+  imageFit?: "cover" | "contain";
   linkTo: string;
   category?: string | string[];
   badge?: string;

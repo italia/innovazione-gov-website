@@ -13,6 +13,7 @@ const {
   title,
   description,
   image,
+  imageFit = "cover",
   linkTo,
   category,
   badge,
@@ -46,7 +47,12 @@ const ariaLabel = isExternal ? t["link.external"] : t["link.internal"];
 >
   {
     image && (
-      <div class="card-inline-mini__media">
+      <div
+        class:list={[
+          "card-inline-mini__media",
+          imageFit === "contain" && "card-inline-mini__media--logo",
+        ]}
+      >
         <Image {...image} />
       </div>
     )
@@ -121,6 +127,14 @@ const ariaLabel = isExternal ? t["link.external"] : t["link.internal"];
     object-position: center;
   }
 
+  .card-inline-mini__media--logo {
+    padding: 1rem;
+  }
+
+  .card-inline-mini__media--logo :global(img) {
+    object-fit: contain;
+  }
+
   .card-inline-mini__body {
     display: flex;
     flex: 1 1 auto;
@@ -184,7 +198,6 @@ const ariaLabel = isExternal ? t["link.external"] : t["link.internal"];
 
     .card-inline-mini--with-image .card-inline-mini__media {
       flex: 0 0 14rem;
-      aspect-ratio: auto;
       align-self: stretch;
     }
   }

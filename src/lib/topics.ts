@@ -203,8 +203,8 @@ export async function buildTopicPaths(locales: SiteLocale[]) {
                 ),
                 dateShown: voce.data.dateShown ?? voce.data.publishedAt ?? null,
                 immagine: showsImageInCard(voce.data.articleType)
-                  ? (getLocaleValue(voce.data.allLogoLocales, lingua, null) ??
-                    getLocaleValue(voce.data.allImageLocales, lingua, null))
+                  ? (getLocaleValue(voce.data.allImageLocales, lingua, null) ??
+                    getLocaleValue(voce.data.allLogoLocales, lingua, null))
                   : null,
                 path: linkResolver(voce.data.id, lingua),
               }))
