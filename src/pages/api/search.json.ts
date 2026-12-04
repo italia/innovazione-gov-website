@@ -41,11 +41,6 @@ const client = createClient();
 
 const RISULTATI_MASSIMI = 25;
 
-const PESI_PER_TIPO = [
-  { filter: { match: { type: "page" } }, weight: 3 },
-  { filter: { match: { type: "insight" } }, weight: 2 },
-];
-
 export const GET: APIRoute = async ({ url }) => {
   if (!showAllPages() || !client) {
     return new Response(JSON.stringify([]), { status: 200 });
@@ -61,27 +56,20 @@ export const GET: APIRoute = async ({ url }) => {
   const searchBody: Search_RequestBody = {
     size: RISULTATI_MASSIMI,
     query: {
-      function_score: {
-        query: {
-          bool: {
-            must: [
-              {
-                multi_match: {
-                  query: query,
-                  fields: ["title^6", "description^2", "content"],
-                  type: "best_fields",
-                },
-              },
-            ],
-            should: [
-              { match_phrase: { title: { query: query, boost: 8 } } },
-              { match_phrase: { description: { query: query, boost: 3 } } },
-            ],
+      bool: {
+        must: [
+          {
+            multi_match: {
+              query: query,
+              fields: ["title^6", "description^2", "content"],
+              type: "best_fields",
+            },
           },
-        },
-        functions: PESI_PER_TIPO,
-        score_mode: "max",
-        boost_mode: "multiply",
+        ],
+        should: [
+          { match_phrase: { title: { query: query, boost: 8 } } },
+          { match_phrase: { description: { query: query, boost: 3 } } },
+        ],
       },
     },
     highlight: {
