@@ -32,9 +32,9 @@ export function FilterPills({
           <Chip
             key={category}
             label={category}
-            visuallyHidden={category}
             variant="primary"
             active={category === selectedCategory}
+            pressed={category === selectedCategory}
             onClick={() => onCategoryChange(category)}
           />
         ))}

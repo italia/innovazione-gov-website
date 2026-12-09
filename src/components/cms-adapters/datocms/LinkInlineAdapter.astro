@@ -21,14 +21,14 @@ const finalLabel = isEmail
     ? t["link.phone"]
     : isExternal
       ? t["link.external"]
-      : t["link.internal"];
+      : null;
 ---
 
 <a
   href={url}
   target={target}
   rel={isExternal ? "noopener noreferrer" : undefined}
-  ><slot /><span class="visually-hidden"> {finalLabel}</span></a
+  ><slot />{finalLabel && <span class="visually-hidden"> {finalLabel}</span>}</a
 >
 
 <style>

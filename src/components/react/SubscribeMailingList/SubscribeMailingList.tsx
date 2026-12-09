@@ -52,17 +52,22 @@ export function SubscribeMailingList({ idForm, lang }: SubscribeProps) {
   return (
     <>
       <form id={idForm} onSubmit={onSubmit} className="footer-newsletter__form">
-        <label className="visually-hidden" htmlFor={`${idForm}_InputMail`}>
-          Email
-        </label>
-        <input
-          type="email"
-          className="footer-newsletter__input"
-          id={`${idForm}_InputMail`}
-          placeholder="Email"
-          required
-          name="email"
-        />
+        <div className="footer-newsletter__field">
+          <label
+            className="footer-newsletter__label"
+            htmlFor={`${idForm}_InputMail`}
+          >
+            {t["subscribe.emailLabel"]}
+          </label>
+          <input
+            type="email"
+            className="footer-newsletter__input"
+            id={`${idForm}_InputMail`}
+            autoComplete="email"
+            required
+            name="email"
+          />
+        </div>
         <button
           type="submit"
           className="footer-newsletter__button"

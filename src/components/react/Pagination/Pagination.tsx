@@ -93,7 +93,7 @@ export function Pagination({
               <button
                 onClick={() => onPageChange(voce)}
                 aria-current={currentPage === voce ? "page" : undefined}
-                aria-label={`${t["nav.pagination"]} ${voce}`}
+                aria-label={`${t["nav.page"]} ${voce}`}
                 className={`page-link ${currentPage === voce ? "active" : ""}`}
               >
                 {voce}

@@ -2,6 +2,7 @@
 import { getI18n } from "@i18n/microcopy";
 import ItIcon from "@static/assets/ItIcon.astro";
 import ButtonBase from "./ButtonBase.astro";
+import { accessibleLinkName } from "@utils/accessibleLinkName";
 import { getButtonClasses } from "./helper";
 import type { ButtonLinkProps } from "./types";
 
@@ -15,6 +16,7 @@ const {
   download,
   openInNewTab = false,
   icon,
+  describedDestination,
 } = Astro.props;
 
 const showsExternalIcon = openInNewTab && !icon;
@@ -29,11 +31,16 @@ const rel = openInNewTab ? "noopener noreferrer" : undefined;
 
 const { lang } = Astro.locals;
 const t = getI18n(lang);
-const ariaLabel = download
+const suffixLabel = download
   ? t["link.download"]
   : openInNewTab
     ? t["link.external"]
-    : t["link.internal"];
+    : null;
+const accessibleName = accessibleLinkName(
+  label,
+  describedDestination,
+  suffixLabel,
+);
 ---
 
 <style>
@@ -49,6 +56,7 @@ const ariaLabel = download
   download={download}
   rel={rel}
   target={target}
+  aria-label={accessibleName}
 >
   <ButtonBase label={label} icon={icon} colorIcon={colorIcon} />
   {
@@ -60,5 +68,5 @@ const ariaLabel = download
       />
     )
   }
-  <span class="visually-hidden">{ariaLabel}</span>
+  {suffixLabel && <span class="visually-hidden">{suffixLabel}</span>}
 </a>

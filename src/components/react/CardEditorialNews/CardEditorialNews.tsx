@@ -48,7 +48,6 @@ export function CardEditorialNews({
   const shouldShowFooter = categories.length > 0 || !!badge || !!dateTime;
   const cardTitleId = `card-title-${id}`;
   const t = getI18n(lang);
-  const ariaLabel = isExternal ? t["link.external"] : t["link.internal"];
   const target = isExternal ? "_blank" : "_self";
   const rel = isExternal ? "noopener noreferrer" : undefined;
 
@@ -60,7 +59,9 @@ export function CardEditorialNews({
       <h3 className="it-card-title" id={cardTitleId}>
         <a href={linkTo} target={target} rel={rel}>
           {title}
-          <span className="visually-hidden">{ariaLabel}</span>
+          {isExternal && (
+            <span className="visually-hidden">{t["link.external"]}</span>
+          )}
         </a>
       </h3>
       {image && (

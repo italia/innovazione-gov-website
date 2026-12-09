@@ -1,5 +1,6 @@
 ---
 import { Image } from "@components/atoms/Image";
+import { getI18n } from "@i18n/microcopy";
 import type { MenuItemProps } from "./types";
 
 type Props = MenuItemProps;
@@ -23,23 +24,23 @@ const hasDescription = !!image || !!caption?.trim();
 const midIndex = Math.ceil(subMenuItems.length / 2);
 const leftColumn = subMenuItems.slice(0, midIndex);
 const rightColumn = subMenuItems.slice(midIndex);
-const ariaCurrent = active ? "page" : undefined;
 const toggleId = `megamenu-toggle-${id}`;
+const t = getI18n(Astro.locals.lang || "it");
+const containsCurrentPage = active
+  ? t["header.containsCurrentPage"]
+  : undefined;
 ---
 
 {
   subMenuItems.length > 0 ? (
-    <li
-      class:list={["nav-item", "dropdown", "megamenu", { active }]}
-      id={id}
-      aria-current={ariaCurrent}
-    >
+    <li class:list={["nav-item", "dropdown", "megamenu", { active }]} id={id}>
       <button
         type="button"
         class:list={["nav-link", "dropdown-toggle", { active }]}
         data-bs-toggle="dropdown"
         aria-expanded="false"
         id={toggleId}
+        title={containsCurrentPage}
         data-focus-mouse="false"
       >
         <>
@@ -132,6 +133,7 @@ const toggleId = `megamenu-toggle-${id}`;
           href={url}
           target={isExternal ? "_blank" : undefined}
           rel={isExternal ? "noopener noreferrer" : undefined}
+          aria-current={active ? "page" : undefined}
         >
           <span>{title}</span>
           {isExternal && (

@@ -24,7 +24,6 @@ const t = getI18n(lang);
 
 const downloadLabel = t["link.download"];
 const externalLinkLabel = t["link.external"];
-const articleLinkLabel = t["link.internal"];
 
 const links: ListLinkItemProps[] = block.linkToResource.map((link) => {
   if (link.componentName === DatoBlockModel.Resource) {
@@ -53,7 +52,6 @@ const links: ListLinkItemProps[] = block.linkToResource.map((link) => {
       linkTo: linkResolver(link.id, lang),
       text: link.title,
       iconRight: "it-arrow-right",
-      ariaLabelLink: `${articleLinkLabel} ${link.title}`,
     };
   }
 

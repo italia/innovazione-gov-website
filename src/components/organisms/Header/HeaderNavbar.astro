@@ -1,15 +1,15 @@
 ---
+import { Icon } from "@components/atoms/Icon";
 import ItBurger from "@static/assets/ItBurger.astro";
 import ItCloseBig from "@static/assets/ItCloseBig.astro";
+import LanguageSelector from "./LanguageSelector.astro";
 import MenuItem from "./MenuItem.astro";
-import type { HeaderNavbarProps } from "./types";
+import type { HeaderNavbarComponentProps } from "./types";
 import { getI18n } from "@i18n/microcopy";
 
-type Props = {
-  menuItems: HeaderNavbarProps;
-};
+type Props = HeaderNavbarComponentProps;
 
-const { menuItems } = Astro.props;
+const { menuItems, locales, social = [] } = Astro.props;
 
 const lang = Astro.locals.lang || "it";
 
@@ -27,7 +27,7 @@ const t = getI18n(lang);
   >
     <ItBurger />
   </button>
-  <div class="navbar-collapsable" id="navC2" tabindex="-1">
+  <div class="navbar-collapsable" id="navC2">
     <div class="overlay"></div>
     <div class="close-div">
       <button class="btn close-menu" type="button">
@@ -54,12 +54,56 @@ const t = getI18n(lang);
           </nav>
         )
       }
+      <div class="header-mobile-extra d-lg-none">
+        {
+          social.length > 0 && (
+            <div class="header-mobile-extra__socials">
+              <span class="header-mobile-extra__label" aria-hidden="true">
+                {t["header.socialFollow"]}
+              </span>
+              <ul aria-label={t["header.socialFollow"]}>
+                {social.map((item) => (
+                  <li>
+                    <a
+                      href={item.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={`${item.label} - ${t["link.external"]}`}
+                    >
+                      {item.icon && <Icon icon={item.icon} className="icon" />}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )
+        }
+        <LanguageSelector locales={locales} asList />
+      </div>
     </div>
   </div>
 </nav>
 
 <script>
   const SOGLIA_SCROLL = 8;
+
+  document
+    .querySelectorAll<HTMLElement>(".navbar-collapsable")
+    .forEach((menu) => {
+      const togliTabindexDaChiuso = () => {
+        if (!menu.classList.contains("expanded")) {
+          menu.removeAttribute("tabindex");
+        }
+      };
+      togliTabindexDaChiuso();
+      new MutationObserver(togliTabindexDaChiuso).observe(menu, {
+        attributes: true,
+        attributeFilter: ["tabindex", "class"],
+      });
+      menu.addEventListener("show.bs.navbarcollapsible", () =>
+        menu.setAttribute("tabindex", "-1"),
+      );
+    });
 
   const chiudiMegamenuAperti = () => {
     document
@@ -86,5 +130,55 @@ const t = getI18n(lang);
 <style>
   .navbar-collapsable:global(.expanded) .overlay {
     display: block;
+  }
+
+  .header-mobile-extra {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    border-top: 1px solid #c5c7c9;
+    margin-top: 1.5rem;
+    padding: 1.5rem 24px 0;
+  }
+
+  .header-mobile-extra :global(.dynamic-icon) {
+    width: 24px;
+    height: 24px;
+    background-color: var(--color-text-primary, #06c);
+    background-image: none;
+    mask-image: var(--icon-url);
+    mask-repeat: no-repeat;
+    mask-size: contain;
+    mask-position: center;
+    -webkit-mask-image: var(--icon-url);
+    -webkit-mask-repeat: no-repeat;
+    -webkit-mask-size: contain;
+    -webkit-mask-position: center;
+  }
+
+  .header-mobile-extra__socials {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .header-mobile-extra__socials ul {
+    display: flex;
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .header-mobile-extra__socials a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .header-mobile-extra__label {
+    font-weight: 600;
   }
 </style>

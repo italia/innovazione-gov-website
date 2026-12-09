@@ -6,9 +6,10 @@ import { linkResolver } from "@utils/linkResolver";
 
 type Props = {
   locales: string[];
+  asList?: boolean;
 };
 
-const { locales } = Astro.props;
+const { locales, asList = false } = Astro.props;
 const { lang: currentLocale, recordId } = Astro.locals;
 
 const localeLinks = locales
@@ -27,12 +28,43 @@ const t = getI18n(currentLocale);
 ---
 
 {
-  hasTranslatedPage && (
+  hasTranslatedPage && asList && (
+    <nav class="language-list" aria-label={t["header.languageSelector"]}>
+      <ul class="language-list__items">
+        {localeLinks.map(({ locale, href }) => {
+          const localeMicrocopy = getI18n(locale);
+          const isCurrent = locale === currentLocale;
+
+          return (
+            <li>
+              <a
+                class:list={["language-list__link", { active: isCurrent }]}
+                href={href}
+                lang={locale}
+                aria-current={isCurrent ? "true" : undefined}
+              >
+                {localeMicrocopy["language"]}
+                {isCurrent && (
+                  <span class="visually-hidden">
+                    {" "}
+                    {localeMicrocopy["header.languageSelected"]}
+                  </span>
+                )}
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
+  )
+}
+
+{
+  hasTranslatedPage && !asList && (
     <div class="nav-item dropdown">
-      <a
+      <button
+        type="button"
         class="nav-link dropdown-toggle"
-        href="#"
-        role="button"
         data-bs-toggle="dropdown"
         aria-expanded="false"
         id="languagesDropButton"
@@ -40,7 +72,7 @@ const t = getI18n(currentLocale);
         <span class="visually-hidden">{t["header.languageSelector"]}</span>
         <span lang={currentLocale}>{t["language.short"]}</span>
         <ItExpand class="d-none d-lg-block" />
-      </a>
+      </button>
       <div class="dropdown-menu">
         <div class="row">
           <div class="col-12">
@@ -83,3 +115,35 @@ const t = getI18n(currentLocale);
     </div>
   )
 }
+
+<style>
+  button.nav-link.dropdown-toggle {
+    border: 0;
+    background: transparent;
+    color: #fff;
+    font: inherit;
+  }
+
+  :global(.it-header-slim-wrapper.theme-light) button.nav-link.dropdown-toggle {
+    color: #06c;
+  }
+
+  .language-list__items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .language-list__link {
+    color: inherit;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .language-list__link.active {
+    text-decoration: underline;
+  }
+</style>

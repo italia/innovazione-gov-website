@@ -9,6 +9,7 @@ export type ButtonLinkProps = ButtonSharedProps & {
   linkTo: string;
   download?: boolean;
   openInNewTab?: boolean;
+  describedDestination?: string;
 };
 
 export type ButtonProps = ButtonSharedProps & {

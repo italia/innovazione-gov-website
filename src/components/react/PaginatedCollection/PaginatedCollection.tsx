@@ -115,6 +115,12 @@ export function PaginatedCollection({
     setPage(nextPage);
     const results = resultsRef.current;
     if (!results) return;
+    results.setAttribute("tabindex", "-1");
+    results.addEventListener(
+      "blur",
+      () => results.removeAttribute("tabindex"),
+      { once: true },
+    );
     results.focus({ preventScroll: true });
     results.scrollIntoView({
       behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
@@ -160,7 +166,7 @@ export function PaginatedCollection({
         </div>
       </div>
 
-      <div ref={resultsRef} tabIndex={-1} className="collection-results">
+      <div ref={resultsRef} className="collection-results">
         {layout === "list" ? (
           <div className="it-list-wrapper">
             <ul className="it-list mt-4 mt-md-3">

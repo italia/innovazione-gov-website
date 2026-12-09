@@ -47,6 +47,7 @@ const variantButton =
           linkTo={linkTo}
           openInNewTab={openInNewTab}
           icon={openInNewTab ? "it-external-link" : undefined}
+          describedDestination={title}
         />
         {labelButtonSecondary && linkToSecondary && (
           <ButtonLink
@@ -58,6 +59,7 @@ const variantButton =
             linkTo={linkToSecondary}
             openInNewTab={openInNewTabSecondary}
             icon={openInNewTabSecondary ? "it-external-link" : undefined}
+            describedDestination={title}
           />
         )}
       </div>

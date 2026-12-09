@@ -301,11 +301,26 @@ const t = getI18n(lang);
 
   .footer-newsletter :global(.footer-newsletter__form) {
     display: flex;
+    align-items: flex-end;
     gap: 1rem;
   }
 
-  .footer-newsletter :global(.footer-newsletter__input) {
+  .footer-newsletter :global(.footer-newsletter__field) {
+    display: flex;
     flex: 1 1 auto;
+    flex-direction: column;
+    gap: 0.25rem;
+    min-width: 0;
+  }
+
+  .footer-newsletter :global(.footer-newsletter__label) {
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .footer-newsletter :global(.footer-newsletter__input) {
+    width: 100%;
     min-width: 0;
     height: 42px;
     border: 1px solid #fff;

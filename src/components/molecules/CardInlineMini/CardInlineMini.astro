@@ -33,8 +33,6 @@ const shouldShowFooter =
 const cardTitleId = `card-title-${id}`;
 const { lang } = Astro.locals;
 const t = getI18n(lang);
-
-const ariaLabel = isExternal ? t["link.external"] : t["link.internal"];
 ---
 
 <article
@@ -61,7 +59,11 @@ const ariaLabel = isExternal ? t["link.external"] : t["link.internal"];
     <h3 class="it-card-title card-inline-mini__title" id={cardTitleId}>
       <a href={linkTo}
         >{title}
-        <span class="visually-hidden">{ariaLabel}</span>
+        {
+          isExternal && (
+            <span class="visually-hidden">{t["link.external"]}</span>
+          )
+        }
       </a>
     </h3>
     {description && <p class="card-inline-mini__text">{description}</p>}

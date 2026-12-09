@@ -10,4 +10,5 @@ export type LinkProps = {
   disabled?: boolean;
   iconPosition?: "left" | "right";
   isIcon?: boolean;
+  describedDestination?: string;
 };

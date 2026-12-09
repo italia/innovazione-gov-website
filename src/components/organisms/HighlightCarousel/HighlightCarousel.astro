@@ -145,6 +145,7 @@ const etichette = {
                         label={t["highlight.readMore"]}
                         linkTo={slide.linkTo}
                         variant={variantePulsante}
+                        describedDestination={slide.title}
                       />
                     </div>
                   </div>
@@ -279,14 +280,12 @@ const etichette = {
 
 <style>
   .highlight-carousel__inner {
-    --highlight-carousel-dot: #d9dadb;
     --highlight-carousel-dot-active: var(--color-text-primary, #06c);
     --highlight-carousel-text: var(--color-text-base, #1a1a1a);
     --highlight-carousel-focus: var(--color-text-primary, #06c);
   }
 
   .highlight-carousel__inner--inverso {
-    --highlight-carousel-dot: hsla(0, 0%, 100%, 0.55);
     --highlight-carousel-dot-active: var(--color-white, #fff);
     --highlight-carousel-text: var(--color-white, #fff);
     --highlight-carousel-focus: var(--color-white, #fff);
@@ -495,10 +494,11 @@ const etichette = {
     position: absolute;
     inset: 50% auto auto 50%;
     transform: translate(-50%, -50%);
-    width: 0.5rem;
-    height: 0.5rem;
+    width: 0.625rem;
+    height: 0.625rem;
+    border: 2px solid var(--highlight-carousel-dot-active);
     border-radius: 50%;
-    background: var(--highlight-carousel-dot);
+    background: transparent;
   }
 
   .highlight-carousel__dots

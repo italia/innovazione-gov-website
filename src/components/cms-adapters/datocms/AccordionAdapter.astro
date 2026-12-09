@@ -13,6 +13,8 @@ const { block } = Astro.props;
   <Accordion
     {...block.accordion}
     label={block.title || undefined}
+    labelLevel="h3"
+    headingLevel={block.title ? "h4" : "h3"}
     variant="background-active"
     allOpen={false}
   />

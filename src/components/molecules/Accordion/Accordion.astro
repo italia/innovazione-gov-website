@@ -8,6 +8,7 @@ const {
   variant = "default",
   fullWidth = true,
   label,
+  labelLevel = "h3",
   allOpen = true,
   headingLevel = "h2",
 } = Astro.props;
@@ -18,9 +19,10 @@ const classiContenitore: Record<typeof variant, string> = {
   card: "border-0",
 };
 const className = classiContenitore[variant];
+const LabelHeading = labelLevel;
 ---
 
-{label && <p class="it-label">{label}</p>}
+{label && <LabelHeading class="it-label">{label}</LabelHeading>}
 <div class=`accordion ${className}` id={id}>
   {
     items.map((item, index) => (

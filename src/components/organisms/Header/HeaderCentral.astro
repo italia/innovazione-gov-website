@@ -12,6 +12,7 @@ const {
   brandTagLine,
   menuItems,
   linkBackHome,
+  locales,
   logo,
   search,
   social = [],
@@ -38,7 +39,7 @@ const classVariantNav = variant === "light" ? "theme-light-desk" : "";
                   logo?.url && (
                     <img
                       src={logo.url}
-                      alt={logo.alt ?? ""}
+                      alt={logo.alt ?? brandTitle}
                       width={logo.width ?? undefined}
                       height={logo.height ?? undefined}
                       class="it-brand-logo"
@@ -108,7 +109,11 @@ const classVariantNav = variant === "light" ? "theme-light-desk" : "";
     <div class="container-xxl">
       <div class="row">
         <div class="col-12">
-          <HeaderNavbar menuItems={menuItems} />
+          <HeaderNavbar
+            menuItems={menuItems}
+            locales={locales}
+            social={social}
+          />
         </div>
       </div>
     </div>

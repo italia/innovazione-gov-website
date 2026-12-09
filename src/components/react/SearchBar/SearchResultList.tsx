@@ -9,7 +9,6 @@ type SearchResultProps = {
   labelForNoResult: string;
   ariaLabelExternalLink?: string;
   ariaLabelDownloadLink?: string;
-  ariaLabelInternalLink?: string;
 };
 
 export const SearchResultList = ({
@@ -19,7 +18,6 @@ export const SearchResultList = ({
   labelForNoResult,
   ariaLabelExternalLink,
   ariaLabelDownloadLink,
-  ariaLabelInternalLink,
 }: SearchResultProps) => {
   const [announcedLabel, setAnnouncedLabel] = useState("");
   const [announcedValue, setAnnouncedValue] = useState("");
@@ -68,7 +66,6 @@ export const SearchResultList = ({
                     result={result}
                     ariaLabelDownloadLink={ariaLabelDownloadLink}
                     ariaLabelExternalLink={ariaLabelExternalLink}
-                    ariaLabelInternalLink={ariaLabelInternalLink}
                   />
                 </li>
               ))}

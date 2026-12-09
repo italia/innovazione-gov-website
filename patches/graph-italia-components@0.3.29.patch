@@ -1,5 +1,5 @@
 diff --git a/dist/index.esm.js b/dist/index.esm.js
-index d78c642f6cc7e539ee6076e5944211dd25690209..0e87d1732f8eb8a9859bc0e33b28e4abf94a667c 100644
+index d78c642f6cc7e539ee6076e5944211dd25690209..906abbba6dd70917745320db1c86fb2fcc2c2288 100644
 --- a/dist/index.esm.js
 +++ b/dist/index.esm.js
 @@ -713,7 +713,7 @@ function BasicChart({ data, setEchartInstance, rowHeight, isMobile = false, hFac
@@ -29,8 +29,27 @@ index d78c642f6cc7e539ee6076e5944211dd25690209..0e87d1732f8eb8a9859bc0e33b28e4ab
                  label: { enabled: true, description: config.title || config.description || "" },
              }, series: Object.assign(Object.assign({}, dataSource.series), { labelLine: {
                      show: showLabels && config.labeLine,
+@@ -1075,13 +1075,13 @@ function Kpi({ data, poweredByLabel, titleAs = "h3", labels, }) {
+         .join(" ");
+     const groupAriaLabel = [title, valueAriaLabel].filter(Boolean).join(": ");
+     return (React.createElement("div", { className: `${themeClass} dv-kpi-item-wrapper` },
+-        React.createElement("div", { className: "dv-kpi-item dv-kpi-bg", role: "group", "aria-label": groupAriaLabel || undefined },
++        React.createElement("div", { className: "dv-kpi-item dv-kpi-bg", role: "group" },
+             React.createElement("div", { className: `dv-kpi-p-2 dv-kpi-ps-3 ${bgClass} ${border_classes}`, style: bgStyle },
+                 React.createElement(Heading, { className: "dv-kpi-mid-caption--xlarge dv-kpi-fw-semibold dv-kpi-text-black dv-kpi-title" }, title),
+-                React.createElement("div", { className: "dv-kpi-value-row", "aria-label": valueAriaLabel || undefined },
+-                    value_prefix && (React.createElement("span", { className: "dv-kpi-mid-caption--xxlarge dv-kpi-primary-color-a9 dv-kpi-fw-semibold dv-kpi-me-3", "aria-hidden": "true" }, value_prefix)),
+-                    React.createElement("span", { className: "dv-kpi-mid-caption--xxlarge dv-kpi-primary-color-a9 dv-kpi-fw-semibold", "aria-hidden": "true" }, value),
+-                    value_suffix && (React.createElement("span", { className: "dv-kpi-mid-caption--xxlarge dv-kpi-primary-color-a9 dv-kpi-fw-semibold dv-kpi-ms-3", "aria-hidden": "true" }, value_suffix)),
++                React.createElement("p", { className: "dv-kpi-value-row" },
++                    value_prefix && (React.createElement("span", { className: "dv-kpi-mid-caption--xxlarge dv-kpi-primary-color-a9 dv-kpi-fw-semibold dv-kpi-me-3" }, value_prefix)),
++                    React.createElement("span", { className: "dv-kpi-mid-caption--xxlarge dv-kpi-primary-color-a9 dv-kpi-fw-semibold" }, value),
++                    value_suffix && (React.createElement("span", { className: "dv-kpi-mid-caption--xxlarge dv-kpi-primary-color-a9 dv-kpi-fw-semibold dv-kpi-ms-3" }, value_suffix)),
+                     percentage && (React.createElement("span", { className: "dv-kpi-mid-caption dv-kpi-ms-3" }, percentage)),
+                     show_flow && (React.createElement("span", { className: `${isIncrease ? "dv-kpi-bg-success" : "dv-kpi-bg-danger"} dv-kpi-text-white dv-kpi-py-1 dv-kpi-px-3 dv-kpi-rounded dv-kpi-ms-3 dv-kpi-mid-caption`, role: "status", "aria-label": `${flowDirectionLabel}${flow_value ? ` ${flow_value}` : ""}${flow_detail ? ` ${flow_detail}` : ""}` },
+                         flow_value && (React.createElement("span", { className: "dv-kpi-fw-semibold" },
 diff --git a/dist/index.js b/dist/index.js
-index 52494fbaf91f78ce92c6355b59d6234c082c1e3b..beb9751fde914ae8baf6d19fee605d910a0ba599 100644
+index 52494fbaf91f78ce92c6355b59d6234c082c1e3b..1c4af2c836dcf01e9b7ed8d9ac804b67d867c6f2 100644
 --- a/dist/index.js
 +++ b/dist/index.js
 @@ -734,7 +734,7 @@ function BasicChart({ data, setEchartInstance, rowHeight, isMobile = false, hFac
@@ -60,3 +79,22 @@ index 52494fbaf91f78ce92c6355b59d6234c082c1e3b..beb9751fde914ae8baf6d19fee605d91
                  label: { enabled: true, description: config.title || config.description || "" },
              }, series: Object.assign(Object.assign({}, dataSource.series), { labelLine: {
                      show: showLabels && config.labeLine,
+@@ -1096,13 +1096,13 @@ function Kpi({ data, poweredByLabel, titleAs = "h3", labels, }) {
+         .join(" ");
+     const groupAriaLabel = [title, valueAriaLabel].filter(Boolean).join(": ");
+     return (React.createElement("div", { className: `${themeClass} dv-kpi-item-wrapper` },
+-        React.createElement("div", { className: "dv-kpi-item dv-kpi-bg", role: "group", "aria-label": groupAriaLabel || undefined },
++        React.createElement("div", { className: "dv-kpi-item dv-kpi-bg", role: "group" },
+             React.createElement("div", { className: `dv-kpi-p-2 dv-kpi-ps-3 ${bgClass} ${border_classes}`, style: bgStyle },
+                 React.createElement(Heading, { className: "dv-kpi-mid-caption--xlarge dv-kpi-fw-semibold dv-kpi-text-black dv-kpi-title" }, title),
+-                React.createElement("div", { className: "dv-kpi-value-row", "aria-label": valueAriaLabel || undefined },
+-                    value_prefix && (React.createElement("span", { className: "dv-kpi-mid-caption--xxlarge dv-kpi-primary-color-a9 dv-kpi-fw-semibold dv-kpi-me-3", "aria-hidden": "true" }, value_prefix)),
+-                    React.createElement("span", { className: "dv-kpi-mid-caption--xxlarge dv-kpi-primary-color-a9 dv-kpi-fw-semibold", "aria-hidden": "true" }, value),
+-                    value_suffix && (React.createElement("span", { className: "dv-kpi-mid-caption--xxlarge dv-kpi-primary-color-a9 dv-kpi-fw-semibold dv-kpi-ms-3", "aria-hidden": "true" }, value_suffix)),
++                React.createElement("p", { className: "dv-kpi-value-row" },
++                    value_prefix && (React.createElement("span", { className: "dv-kpi-mid-caption--xxlarge dv-kpi-primary-color-a9 dv-kpi-fw-semibold dv-kpi-me-3" }, value_prefix)),
++                    React.createElement("span", { className: "dv-kpi-mid-caption--xxlarge dv-kpi-primary-color-a9 dv-kpi-fw-semibold" }, value),
++                    value_suffix && (React.createElement("span", { className: "dv-kpi-mid-caption--xxlarge dv-kpi-primary-color-a9 dv-kpi-fw-semibold dv-kpi-ms-3" }, value_suffix)),
+                     percentage && (React.createElement("span", { className: "dv-kpi-mid-caption dv-kpi-ms-3" }, percentage)),
+                     show_flow && (React.createElement("span", { className: `${isIncrease ? "dv-kpi-bg-success" : "dv-kpi-bg-danger"} dv-kpi-text-white dv-kpi-py-1 dv-kpi-px-3 dv-kpi-rounded dv-kpi-ms-3 dv-kpi-mid-caption`, role: "status", "aria-label": `${flowDirectionLabel}${flow_value ? ` ${flow_value}` : ""}${flow_detail ? ` ${flow_detail}` : ""}` },
+                         flow_value && (React.createElement("span", { className: "dv-kpi-fw-semibold" },

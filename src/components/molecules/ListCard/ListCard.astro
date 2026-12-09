@@ -14,9 +14,10 @@ type Props = (
    * `.list-card-full` in global.scss). Da desktop in su, sotto lg non serve.
    */
   fullWidth?: boolean;
+  cardHeading?: "h3" | "h4" | "h5";
 };
 
-const { cards, type, fullWidth = false } = Astro.props;
+const { cards, type, fullWidth = false, cardHeading = "h3" } = Astro.props;
 
 if (!cards || cards.length === 0) {
   return null;
@@ -47,7 +48,7 @@ const colClass = `col-12 ${COL_CLASS_BY_COUNT[cards.length] ?? "col-lg-3"}`;
       cards.map((card) => {
         return (
           <li class={colClass}>
-            <CardEditorialWithIcon {...card} />
+            <CardEditorialWithIcon {...card} heading={cardHeading} />
           </li>
         );
       })

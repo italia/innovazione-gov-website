@@ -81,6 +81,7 @@ const idVoce = (indice: number) => `showcase-${id}-${indice}`;
                       label={voce.linkLabel}
                       linkTo={voce.linkTo}
                       isIcon={true}
+                      describedDestination={voce.header}
                     />
                   )}
                 </div>
@@ -101,7 +102,7 @@ const idVoce = (indice: number) => `showcase-${id}-${indice}`;
               data-indice={indice}
               hidden={indice !== 0}
             >
-              {voce.image && <Image {...voce.image} />}
+              {voce.image && <Image {...voce.image} alt="" title="" />}
             </figure>
           ))
         }
@@ -112,7 +113,12 @@ const idVoce = (indice: number) => `showcase-${id}-${indice}`;
   {
     ctaLabel && ctaTo && (
       <div class="accordion-showcase__cta">
-        <ButtonLink size="small" label={ctaLabel} linkTo={ctaTo} />
+        <ButtonLink
+          size="small"
+          label={ctaLabel}
+          linkTo={ctaTo}
+          describedDestination={title ?? undefined}
+        />
       </div>
     )
   }

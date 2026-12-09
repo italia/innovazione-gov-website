@@ -2,7 +2,8 @@ import "./style.scss";
 
 type ChipProps = {
   label: string;
-  visuallyHidden: string;
+  visuallyHidden?: string;
+  pressed?: boolean;
   disabled?: boolean;
   active?: boolean;
   variant?: "primary" | "standard" | "outline-white";
@@ -24,6 +25,7 @@ const variantMap = {
 export function Chip({
   label,
   visuallyHidden,
+  pressed,
   variant = "standard",
   disabled = false,
   size = "default",
@@ -45,8 +47,16 @@ export function Chip({
     .join(" ");
 
   return (
-    <button disabled={disabled} className={className} onClick={onClick}>
-      <span className="visually-hidden">{visuallyHidden}</span>
+    <button
+      type="button"
+      disabled={disabled}
+      className={className}
+      aria-pressed={pressed}
+      onClick={onClick}
+    >
+      {visuallyHidden && (
+        <span className="visually-hidden">{visuallyHidden}</span>
+      )}
       <span className="chip-label">{label}</span>
     </button>
   );

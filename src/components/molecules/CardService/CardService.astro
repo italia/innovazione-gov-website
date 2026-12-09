@@ -19,9 +19,7 @@ const cardTitleId = `card-title-${id}`;
       href={linkTo}
       target={isExternal ? "_blank" : undefined}
       rel={isExternal ? "noopener noreferrer" : undefined}
-      aria-label={isExternal
-        ? `${title} (${t["link.external"]})`
-        : `${title} (${t["link.internal"]})`}
+      aria-label={isExternal ? `${title} (${t["link.external"]})` : undefined}
     >
       {title}
       {

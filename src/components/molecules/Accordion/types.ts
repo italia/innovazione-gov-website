@@ -5,6 +5,7 @@ export type AccordionProps = {
   items: AccordionItemProps[];
   variant?: VariantAccordionProps;
   label?: string;
+  labelLevel?: AccordionHeadingLevel;
   headingLevel?: AccordionHeadingLevel;
 };
 

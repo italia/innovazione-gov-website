@@ -4,14 +4,12 @@ type SearchResultItemProps = {
   result: SearchResult;
   ariaLabelExternalLink?: string;
   ariaLabelDownloadLink?: string;
-  ariaLabelInternalLink?: string;
 };
 
 export const SearchResultItem = ({
   result,
   ariaLabelExternalLink,
   ariaLabelDownloadLink,
-  ariaLabelInternalLink,
 }: SearchResultItemProps) => {
   const url = result.internalLink || result.externalLink || result.downloadLink;
   const icon = result.downloadLink
@@ -21,10 +19,10 @@ export const SearchResultItem = ({
       : "it-arrow-right";
 
   const ariaLabelLink = result.downloadLink
-    ? `${ariaLabelDownloadLink} ${result.title}`
+    ? ariaLabelDownloadLink
     : result.externalLink
-      ? `${ariaLabelExternalLink} ${result.title}`
-      : `${ariaLabelInternalLink} ${result.title}`;
+      ? ariaLabelExternalLink
+      : null;
 
   return (
     <div className="p-2">
@@ -39,7 +37,9 @@ export const SearchResultItem = ({
         <svg className="icon icon-sm icon-primary">
           <use href={`/bsi-svg/sprites.svg#${icon}`} />
         </svg>
-        <span className="visually-hidden">{ariaLabelLink}</span>
+        {ariaLabelLink && (
+          <span className="visually-hidden">{ariaLabelLink}</span>
+        )}
       </a>
       {result.category &&
         result.category.split(",").map((cat, index) => {

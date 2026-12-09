@@ -14,7 +14,6 @@ type FullTextSearchProps = {
   labelForNoResult: string;
   ariaLabelExternalLink?: string;
   ariaLabelDownloadLink?: string;
-  ariaLabelInternalLink?: string;
 };
 export const FullTextSearch = ({
   locale,
@@ -24,7 +23,6 @@ export const FullTextSearch = ({
   labelForNoResult,
   ariaLabelExternalLink,
   ariaLabelDownloadLink,
-  ariaLabelInternalLink,
 }: FullTextSearchProps) => {
   const [value, setValue] = useState<string>("");
   const [confirmedQuery, setConfirmedQuery] = useState<string>("");
@@ -88,7 +86,6 @@ export const FullTextSearch = ({
           labelForNoResult={labelForNoResult}
           ariaLabelDownloadLink={ariaLabelDownloadLink}
           ariaLabelExternalLink={ariaLabelExternalLink}
-          ariaLabelInternalLink={ariaLabelInternalLink}
         />
       )}
     </div>
