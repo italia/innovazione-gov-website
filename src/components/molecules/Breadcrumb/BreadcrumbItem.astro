@@ -8,7 +8,7 @@ const ariaCurrent = active ? "page" : undefined;
 
 <li
   id={id}
-  class={`breadcrumb-item ${active && "active"}`}
+  class:list={["breadcrumb-item", active && "active"]}
   aria-current={ariaCurrent}
   title={active ? label : undefined}
 >
