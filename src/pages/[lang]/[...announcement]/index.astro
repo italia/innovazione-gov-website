@@ -156,7 +156,7 @@ const testo = (content ?? []).find(
 const contenuto = testo && "textContent" in testo ? testo.textContent : null;
 
 const tocItems = contenuto
-  ? extractHeadings(contenuto.value, [3]).map((heading) => ({
+  ? extractHeadings(contenuto.value, [2, 3]).map((heading) => ({
       id: heading.id,
       label: heading.text,
     }))

@@ -24,9 +24,9 @@ const items = links.filter((link) => link.link);
 {
   items.length > 0 && (
     <section class="article-links">
-      <h3 class="article-links__title" id={slugify(t["links.title"])}>
+      <h2 class="article-links__title" id={slugify(t["links.title"])}>
         {t["links.title"]}
-      </h3>
+      </h2>
       <ul class="article-links__list">
         {items.map((item) => (
           <li class="article-links__item">

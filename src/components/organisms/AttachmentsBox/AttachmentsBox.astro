@@ -5,15 +5,22 @@ import type { AttachmentsBoxProps } from "./types";
 
 type Props = AttachmentsBoxProps;
 
-const { title, items, background = "primary" } = Astro.props;
+const { title, items, background = "primary", headingLevel = 3 } = Astro.props;
+const titleId = slugify(title);
 ---
 
 {
   items.length > 0 && (
     <section class:list={["attachments-box", `attachments-box--${background}`]}>
-      <h3 class="attachments-box__title" id={slugify(title)}>
-        {title}
-      </h3>
+      {headingLevel === 2 ? (
+        <h2 class="attachments-box__title" id={titleId}>
+          {title}
+        </h2>
+      ) : (
+        <h3 class="attachments-box__title" id={titleId}>
+          {title}
+        </h3>
+      )}
       <ul class="attachments-box__list">
         {items.map((item) => (
           <li class="attachments-box__item">

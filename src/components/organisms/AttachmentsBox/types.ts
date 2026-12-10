@@ -8,8 +8,11 @@ export type AttachmentsBoxItem = {
   meta: string;
 };
 
+export type AttachmentsBoxHeadingLevel = 2 | 3;
+
 export type AttachmentsBoxProps = {
   title: string;
   items: AttachmentsBoxItem[];
   background?: AttachmentsBoxBackground;
+  headingLevel?: AttachmentsBoxHeadingLevel;
 };
