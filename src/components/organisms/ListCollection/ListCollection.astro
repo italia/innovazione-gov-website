@@ -14,6 +14,7 @@ const {
   title,
   items,
   paragraph,
+  headingLevel: TitoloSezione = "h2",
   background = "lighter",
   showInline = false,
   labelButton,
@@ -38,6 +39,8 @@ const t = getI18n(lang);
 const textColorClass =
   background === "primary" || background === "dark" ? "text-white" : "";
 
+const titoloCard = TitoloSezione === "h3" ? "h4" : "h3";
+
 const buttonVariant =
   background === "primary" || background === "dark" ? "dark" : "light";
 ---
@@ -50,9 +53,9 @@ const buttonVariant =
     <div
       class:list={[withFilter ? "col-lg-7" : "col-lg-8", "col-12", "pb-lg-5"]}
     >
-      <h2 class=`${textColorClass}` id={slugify(title)}>
+      <TitoloSezione class:list={[textColorClass]} id={slugify(title)}>
         {title}
-      </h2>
+      </TitoloSezione>
       {paragraph && <p class={`${textColorClass}`}>{paragraph}</p>}
     </div>
 
@@ -89,7 +92,7 @@ const buttonVariant =
                 data-categories={categoryData}
                 hidden={hidden}
               >
-                <CardInlineMini {...item} />
+                <CardInlineMini {...item} heading={titoloCard} />
               </li>
             ) : (
               <li
@@ -97,7 +100,7 @@ const buttonVariant =
                 data-categories={categoryData}
                 hidden={hidden}
               >
-                <CardEditorialNews {...item} />
+                <CardEditorialNews {...item} heading={titoloCard} />
               </li>
             );
           })

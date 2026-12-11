@@ -43,7 +43,7 @@ const t = getI18n(lang);
               ))}
             </ul>
             {topicsIndexPath && (
-              <a class="footer-chip" href={topicsIndexPath}>
+              <a class="footer-all-topics" href={topicsIndexPath}>
                 {t["footer.allTopics"]}
               </a>
             )}
@@ -195,6 +195,22 @@ const t = getI18n(lang);
   .footer-chip:focus-visible {
     background: rgb(255 255 255 / 0.12);
     color: #fff;
+  }
+
+  .footer-all-topics {
+    color: #fff;
+    font-family: "Titillium Web", Geneva, Tahoma, sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 24px;
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+
+  .footer-all-topics:hover,
+  .footer-all-topics:focus-visible {
+    color: #fff;
+    text-decoration-thickness: 2px;
   }
 
   .footer-colonne {

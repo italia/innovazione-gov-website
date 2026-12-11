@@ -72,6 +72,41 @@ type Props = {
 
 const { content, attachments = [], links = [] } = Astro.props;
 
+const BLOCCHI_CON_TITOLO_DI_SEZIONE: readonly string[] = [
+  DatoBlockModel.TextImage,
+  DatoBlockModel.TextStatistic,
+  DatoBlockModel.TextUseCase,
+  DatoBlockModel.TextAccordion,
+  DatoBlockModel.TextOnly,
+  DatoBlockModel.DataSection,
+  DatoBlockModel.ActionCard,
+  DatoBlockModel.FaqSection,
+  DatoBlockModel.UseCaseContainer,
+];
+
+const titoloDelBlocco = (block: ContentType): string => {
+  if ("text" in block && block.text && typeof block.text === "object") {
+    const testo: Record<string, unknown> = block.text;
+    if (typeof testo.title === "string") return testo.title;
+  }
+  return "title" in block && typeof block.title === "string" ? block.title : "";
+};
+
+const livelloDelTitolo = (block: ContentType): string =>
+  "heading" in block && typeof block.heading === "string"
+    ? block.heading
+    : "h2";
+
+const apreUnaSezione = (block: ContentType) =>
+  BLOCCHI_CON_TITOLO_DI_SEZIONE.includes(block.componentName) &&
+  titoloDelBlocco(block).trim() !== "" &&
+  livelloDelTitolo(block) === "h2";
+
+const haUnaProprioCta = (block: ContentType) => "cta" in block && !!block.cta;
+
+const sottoLaSezionePrecedente = (block: ContentType, index: number) =>
+  index > 0 && apreUnaSezione(content[index - 1]) && !haUnaProprioCta(block);
+
 const lastStructuredTextIndex = content.reduce(
   (last, block, index) =>
     block.componentName === DatoBlockModel.StructuredText ? index : last,
@@ -117,7 +152,12 @@ const lastStructuredTextIndex = content.reduce(
           />
         );
       case DatoBlockModel.ListCollection:
-        return <ListCollectionAdapter block={block} />;
+        return (
+          <ListCollectionAdapter
+            block={block}
+            headingLevel={sottoLaSezionePrecedente(block, index) ? "h3" : "h2"}
+          />
+        );
       case DatoBlockModel.CatalogueFeed:
         return <CatalogueFeedAdapter block={block} />;
       case DatoBlockModel.ActionCard:
@@ -149,7 +189,12 @@ const lastStructuredTextIndex = content.reduce(
       case DatoBlockModel.TextOnly:
         return <TextOnlyAdapter block={block} />;
       case DatoBlockModel.CardLinkList:
-        return <CardLinkListAdapter block={block} />;
+        return (
+          <CardLinkListAdapter
+            block={block}
+            headingLevel={sottoLaSezionePrecedente(block, index) ? "h3" : "h2"}
+          />
+        );
       case DatoBlockModel.Carousel:
         return <CarouselAdapter block={block} />;
       case DatoBlockModel.TextDonut:

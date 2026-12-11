@@ -10,6 +10,7 @@ type Props = CardEditorialNewsProps;
 
 const {
   id = "",
+  heading: TitoloCard = "h3",
   title,
   description,
   image,
@@ -43,10 +44,10 @@ const rel = isExternal ? "noopener noreferrer" : undefined;
 ---
 
 <article
-  class=`it-card it-card-image ${fullHeight && "it-card-height-full"}`
+  class:list={["it-card", "it-card-image", fullHeight && "it-card-height-full"]}
   aria-labelledby={cardTitleId}
 >
-  <h3 class="it-card-title" id={cardTitleId}>
+  <TitoloCard class="it-card-title" id={cardTitleId}>
     {
       hasLink ? (
         <a href={linkTo} target={target} rel={rel}>
@@ -60,7 +61,7 @@ const rel = isExternal ? "noopener noreferrer" : undefined;
         <span>{title}</span>
       )
     }
-  </h3>
+  </TitoloCard>
   {
     image && (
       <div

@@ -2,14 +2,13 @@
 import { Icon } from "@components/atoms/Icon";
 import ItBurger from "@static/assets/ItBurger.astro";
 import ItCloseBig from "@static/assets/ItCloseBig.astro";
-import LanguageSelector from "./LanguageSelector.astro";
 import MenuItem from "./MenuItem.astro";
 import type { HeaderNavbarComponentProps } from "./types";
 import { getI18n } from "@i18n/microcopy";
 
 type Props = HeaderNavbarComponentProps;
 
-const { menuItems, locales, social = [] } = Astro.props;
+const { menuItems, social = [] } = Astro.props;
 
 const lang = Astro.locals.lang || "it";
 
@@ -78,7 +77,6 @@ const t = getI18n(lang);
             </div>
           )
         }
-        <LanguageSelector locales={locales} asList />
       </div>
     </div>
   </div>

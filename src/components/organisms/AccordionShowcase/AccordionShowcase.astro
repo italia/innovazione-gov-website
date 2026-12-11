@@ -27,6 +27,8 @@ const { id, title, items, ctaLabel, ctaTo } = Astro.props;
 
 const titleId = title ? slugify(title) : undefined;
 const idVoce = (indice: number) => `showcase-${id}-${indice}`;
+const idBottone = (indice: number) => `showcase-${id}-bottone-${indice}`;
+const idPannello = (indice: number) => `showcase-${id}-pannello-${indice}`;
 ---
 
 <SectionContainer className="accordion-showcase" sectionTitleId={titleId}>
@@ -44,13 +46,15 @@ const idVoce = (indice: number) => `showcase-${id}-${indice}`;
         {
           items.map((voce, indice) => (
             <li class="accordion-showcase__item">
-              <details
-                class="accordion-showcase__details"
-                name={`showcase-${id}`}
-                open={indice === 0}
-                data-indice={indice}
-              >
-                <summary class="accordion-showcase__summary">
+              <h3 class="accordion-showcase__heading">
+                <button
+                  type="button"
+                  class="accordion-showcase__summary"
+                  id={idBottone(indice)}
+                  aria-expanded={indice === 0 ? "true" : "false"}
+                  aria-controls={idPannello(indice)}
+                  data-indice={indice}
+                >
                   <span class="accordion-showcase__header">{voce.header}</span>
                   <svg
                     class="accordion-showcase__chevron"
@@ -59,6 +63,7 @@ const idVoce = (indice: number) => `showcase-${id}-${indice}`;
                     viewBox="0 0 14 8"
                     fill="none"
                     aria-hidden="true"
+                    focusable="false"
                   >
                     <path
                       d="M1 1L7 7L13 1"
@@ -68,24 +73,27 @@ const idVoce = (indice: number) => `showcase-${id}-${indice}`;
                       stroke-linejoin="round"
                     />
                   </svg>
-                </summary>
-                <div class="accordion-showcase__panel">
-                  {voce.body && (
-                    <div
-                      class="accordion-showcase__text"
-                      set:html={voce.body}
-                    />
-                  )}
-                  {voce.linkLabel && voce.linkTo && (
-                    <Link
-                      label={voce.linkLabel}
-                      linkTo={voce.linkTo}
-                      isIcon={true}
-                      describedDestination={voce.header}
-                    />
-                  )}
-                </div>
-              </details>
+                </button>
+              </h3>
+              <div
+                class="accordion-showcase__panel"
+                id={idPannello(indice)}
+                role="region"
+                aria-labelledby={idBottone(indice)}
+                hidden={indice !== 0}
+              >
+                {voce.body && (
+                  <div class="accordion-showcase__text" set:html={voce.body} />
+                )}
+                {voce.linkLabel && voce.linkTo && (
+                  <Link
+                    label={voce.linkLabel}
+                    linkTo={voce.linkTo}
+                    isIcon={true}
+                    describedDestination={voce.header}
+                  />
+                )}
+              </div>
             </li>
           ))
         }
@@ -126,24 +134,42 @@ const idVoce = (indice: number) => `showcase-${id}-${indice}`;
 
 <script>
   document.querySelectorAll(".accordion-showcase__grid").forEach((griglia) => {
-    const dettagli = [
-      ...griglia.querySelectorAll<HTMLDetailsElement>(
-        ".accordion-showcase__details",
+    const bottoni = [
+      ...griglia.querySelectorAll<HTMLButtonElement>(
+        ".accordion-showcase__summary",
       ),
+    ];
+    const pannelli = [
+      ...griglia.querySelectorAll<HTMLElement>(".accordion-showcase__panel"),
     ];
     const figure = [
       ...griglia.querySelectorAll<HTMLElement>(".accordion-showcase__figure"),
     ];
-    if (figure.length === 0) return;
+    if (bottoni.length === 0) return;
 
-    const mostra = (indice: number) =>
+    const apri = (indice: number) => {
+      bottoni.forEach((bottone, posizione) =>
+        bottone.setAttribute("aria-expanded", String(posizione === indice)),
+      );
+      pannelli.forEach((pannello, posizione) => {
+        pannello.hidden = posizione !== indice;
+      });
       figure.forEach((figura) => {
         figura.hidden = Number(figura.dataset.indice) !== indice;
       });
+    };
 
-    dettagli.forEach((dettaglio, indice) => {
-      dettaglio.addEventListener("toggle", () => {
-        if (dettaglio.open) mostra(indice);
+    bottoni.forEach((bottone, indice) => {
+      bottone.addEventListener("click", () => {
+        if (bottone.getAttribute("aria-expanded") !== "true") apri(indice);
+      });
+      bottone.addEventListener("keydown", (evento) => {
+        const passo =
+          evento.key === "ArrowDown" ? 1 : evento.key === "ArrowUp" ? -1 : 0;
+        if (passo === 0) return;
+        evento.preventDefault();
+        const successivo = (indice + passo + bottoni.length) % bottoni.length;
+        bottoni[successivo].focus();
       });
     });
   });
@@ -168,8 +194,15 @@ const idVoce = (indice: number) => `showcase-${id}-${indice}`;
     border-top: 1px solid #c5c7c9;
   }
 
-  .accordion-showcase__item:has(.accordion-showcase__details[open]) {
+  .accordion-showcase__item:has(
+    .accordion-showcase__summary[aria-expanded="true"]
+  ) {
     border-color: transparent;
+  }
+
+  .accordion-showcase__heading {
+    margin: 0;
+    font: inherit;
   }
 
   .accordion-showcase__summary {
@@ -178,17 +211,17 @@ const idVoce = (indice: number) => `showcase-${id}-${indice}`;
     justify-content: space-between;
     gap: 1rem;
     cursor: pointer;
+    border: 0;
+    background: none;
     padding: 40px 1.5rem;
-    list-style: none;
+    width: 100%;
     color: var(--color-text-primary, #06c);
+    font: inherit;
+    text-align: left;
   }
 
-  .accordion-showcase__details[open] .accordion-showcase__summary {
+  .accordion-showcase__summary[aria-expanded="true"] {
     padding-bottom: 1rem;
-  }
-
-  .accordion-showcase__summary::-webkit-details-marker {
-    display: none;
   }
 
   .accordion-showcase__summary:focus-visible {
@@ -209,11 +242,14 @@ const idVoce = (indice: number) => `showcase-${id}-${indice}`;
     transition: transform 0.2s ease;
   }
 
-  .accordion-showcase__details[open] .accordion-showcase__chevron {
+  .accordion-showcase__summary[aria-expanded="true"]
+    .accordion-showcase__chevron {
     transform: rotate(180deg);
   }
 
-  .accordion-showcase__details[open] {
+  .accordion-showcase__item:has(
+    .accordion-showcase__summary[aria-expanded="true"]
+  ) {
     background: var(--color-blue-97, #f2f7fc);
   }
 
@@ -291,14 +327,19 @@ const idVoce = (indice: number) => `showcase-${id}-${indice}`;
       flex: 1 1 auto;
     }
 
-    .accordion-showcase__item:has(.accordion-showcase__details[open]) {
+    .accordion-showcase__item:has(
+      .accordion-showcase__summary[aria-expanded="true"]
+    ) {
       flex: 0 0 auto;
     }
 
-    .accordion-showcase__item > .accordion-showcase__details {
-      display: flex;
+    .accordion-showcase__item {
       flex-direction: column;
-      width: 100%;
+    }
+
+    .accordion-showcase__heading {
+      display: flex;
+      flex: 1 1 auto;
     }
 
     .accordion-showcase__summary {

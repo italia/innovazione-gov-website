@@ -6,7 +6,6 @@ type HeaderBase = {
 };
 
 export type HeaderCentralProps = HeaderBase & {
-  locales: string[];
   brandTitle: string;
   brandTagLine?: string;
   menuItems: HeaderNavbarProps;
@@ -54,7 +53,6 @@ export type HeaderNavbarProps = {
 
 export type HeaderNavbarComponentProps = {
   menuItems: HeaderNavbarProps;
-  locales: string[];
   social?: SocialLink[];
 };
 

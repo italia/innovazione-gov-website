@@ -273,8 +273,8 @@ body {
     z-index: 1030;
   }
 
-  .it-header-slim-wrapper {
-    display: none;
+  .it-header-slim-wrapper .it-header-slim-wrapper-content {
+    justify-content: flex-end;
   }
 
   .it-brand-logo {

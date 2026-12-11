@@ -129,9 +129,9 @@ function Feedback({ lang, recordId }: Feedback) {
       case FeedbackState.Start:
         return (
           <>
-            <p className="mb-0 h5 fw-semibold" id="feedbackSectionTitle">
+            <h2 className="mb-0 h5 fw-semibold" id="feedbackSectionTitle">
               <span className="feedback-title">{t["feedback.title"]}</span>
-            </p>
+            </h2>
             <form className="mt-3 mt-md-3">
               <fieldset>
                 <legend>
@@ -214,7 +214,7 @@ function Feedback({ lang, recordId }: Feedback) {
   return (
     <section
       className="feedback it-section-bg-medium py-5 px-3 px-lg-0"
-      aria-labelledby="feedbackSectionTitle"
+      aria-label={t["feedback.title"]}
       id="feedbackSection"
     >
       <div className="container-xxl">

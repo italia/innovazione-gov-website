@@ -12,7 +12,6 @@ const {
   brandTagLine,
   menuItems,
   linkBackHome,
-  locales,
   logo,
   search,
   social = [],
@@ -34,12 +33,15 @@ const classVariantNav = variant === "light" ? "theme-light-desk" : "";
         <div class="col-12">
           <div class="it-header-center-content-wrapper">
             <div class="it-brand-wrapper">
-              <a href={linkBackHome} aria-label={brandTitle}>
+              <a
+                href={linkBackHome}
+                aria-label={`${t["header.goToHomepage"]} ${brandTitle}`}
+              >
                 {
                   logo?.url && (
                     <img
                       src={logo.url}
-                      alt={logo.alt ?? brandTitle}
+                      alt=""
                       width={logo.width ?? undefined}
                       height={logo.height ?? undefined}
                       class="it-brand-logo"
@@ -109,11 +111,7 @@ const classVariantNav = variant === "light" ? "theme-light-desk" : "";
     <div class="container-xxl">
       <div class="row">
         <div class="col-12">
-          <HeaderNavbar
-            menuItems={menuItems}
-            locales={locales}
-            social={social}
-          />
+          <HeaderNavbar menuItems={menuItems} social={social} />
         </div>
       </div>
     </div>
